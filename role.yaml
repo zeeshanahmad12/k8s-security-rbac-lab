@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: secret-reader
+  namespace: healthcare-prod
+rules:
+- apiGroups: [""]            # "" ka matlab hai Core API group
+  resources: ["secrets"]
+  verbs: ["get"]             # Sirf parhne ki ijazat
+  resourceNames: ["prod-db-secret"] # Sirf is makhsoos secret ke liye
